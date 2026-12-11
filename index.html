@@ -211,7 +211,7 @@ body{
 
 
 <!-- TEMPEL PART 3 DI SINI -->
-    <script>
+<script>
 
 const trx =
 new URLSearchParams(
@@ -222,6 +222,60 @@ document.getElementById(
 "trxNo"
 ).value =
 trx || "";
+
+async function checkTransaction()
+{
+    try
+    {
+        const response =
+        await fetch(
+            "./data/submitted-transactions.json"
+        );
+
+        const submitted =
+        await response.json();
+
+        const alreadySubmitted =
+        submitted.some(
+            item =>
+                item.TransactionNo === trx
+        );
+
+        document.getElementById(
+            "loading"
+        ).style.display =
+        "none";
+
+        if(alreadySubmitted)
+        {
+            document.getElementById(
+                "warning"
+            ).style.display =
+            "block";
+        }
+        else
+        {
+            document.getElementById(
+                "traceForm"
+            ).style.display =
+            "block";
+        }
+    }
+    catch(ex)
+    {
+        document.getElementById(
+            "loading"
+        ).style.display =
+        "none";
+
+        document.getElementById(
+            "traceForm"
+        ).style.display =
+        "block";
+    }
+}
+
+checkTransaction();
 
 </script>
 
