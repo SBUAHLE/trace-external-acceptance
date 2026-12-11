@@ -53,61 +53,7 @@ window.location.search
 document.getElementById("trxNo").value =
 trx || "";
 
-async function loadTransaction()
-{
-    try
-    {
-        const response =
-        await fetch(
-            "./data/submitted-transactions.json"
-        );
-
-        const submitted =
-        await response.json();
-
-        const found =
-        submitted.some(
-            x =>
-            x.TransactionNo === trx
-        );
-
-        document
-        .getElementById("loading")
-        .style.display = "none";
-
-        if(found)
-        {
-            document
-            .getElementById("warning")
-            .style.display = "block";
-        }
-        else
-        {
-            document
-            .getElementById("traceForm")
-            .style.display = "block";
-        }
-    }
-    catch(err)
-    {
-        document
-        .getElementById("loading")
-        .style.display = "none";
-
-        document
-        .getElementById("traceForm")
-        .style.display = "block";
-    }
-}
-
-loadTransaction();
-
 </script>
-
-</body>
-
-</html>
-
 
 </body>
 
