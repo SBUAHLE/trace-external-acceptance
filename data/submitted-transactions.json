@@ -1,0 +1,23 @@
+{
+  "submission_id": "SUB-20261211-001",
+  "submitted_at": "2026-12-11T13:00:00Z",
+  "form_data": {
+    "nama": "Budi Santoso",
+    "tanggal": "2026-12-11",
+    "keterangan": "Pemeriksaan kondisi perangkat"
+  },
+  "attachments": [
+    {
+      "filename": "foto_1.jpg",
+      "mime_type": "image/jpeg",
+      "size_bytes": 102400,
+      "data_base64": "BASE64_IMAGE_DATA_CONTOH"
+    },
+    {
+      "filename": "foto_2.png",
+      "mime_type": "image/png",
+      "size_bytes": 204800,
+      "data_base64": "BASE64_IMAGE_DATA_CONTOH"
+    }
+  ]
+}
