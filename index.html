@@ -1,13 +1,114 @@
 <!DOCTYPE html>
 <html>
+
 <head>
-    <title>AHLE Digital Hub</title>
+
+<title>TRACE External Acceptance</title>
+
 </head>
+
 <body>
 
-    <h1>AHLE Digital Hub</h1>
+<!-- TEMPAT LOADING -->
 
-    <p>TRACE External Acceptance Portal</p>
+<div id="loading">
+Checking transaction...
+</div>
+
+<!-- WARNING -->
+
+<div id="warning"
+style="display:none;">
+
+This transaction has already been submitted.
+
+</div>
+
+<!-- FORM -->
+
+<div id="traceForm"
+style="display:none;">
+
+<h2>TRACE External Acceptance</h2>
+
+<label>Transaction No</label>
+
+<input
+type="text"
+id="trxNo"
+readonly>
+
+</div>
+
+
+<!-- TEMPEL PART 2 DI BAWAH BARIS INI -->
+
+<script>
+
+const trx =
+new URLSearchParams(
+window.location.search
+).get("trx");
+
+document.getElementById("trxNo").value =
+trx || "";
+
+async function loadTransaction()
+{
+    try
+    {
+        const response =
+        await fetch(
+            "./data/submitted-transactions.json"
+        );
+
+        const submitted =
+        await response.json();
+
+        const found =
+        submitted.some(
+            x =>
+            x.TransactionNo === trx
+        );
+
+        document
+        .getElementById("loading")
+        .style.display = "none";
+
+        if(found)
+        {
+            document
+            .getElementById("warning")
+            .style.display = "block";
+        }
+        else
+        {
+            document
+            .getElementById("traceForm")
+            .style.display = "block";
+        }
+    }
+    catch(err)
+    {
+        document
+        .getElementById("loading")
+        .style.display = "none";
+
+        document
+        .getElementById("traceForm")
+        .style.display = "block";
+    }
+}
+
+loadTransaction();
+
+</script>
 
 </body>
+
+</html>
+
+
+</body>
+
 </html>
