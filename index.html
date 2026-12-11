@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="en">
 
 <head>
@@ -35,14 +34,14 @@ body{
     padding:20px;
 
     font-family:
-    Segoe UI,
+    'Segoe UI',
     Arial,
     sans-serif;
 
     background:
     linear-gradient(
         135deg,
-        #f4f6f9,
+        #f5f6fa,
         #dfe7ef
     );
 }
@@ -69,8 +68,8 @@ body{
     background:
     linear-gradient(
         135deg,
-        #e05606,
-        #ff8a38
+        #E05606,
+        #FF8A38
     );
 
     color:white;
@@ -80,14 +79,9 @@ body{
     padding:30px;
 }
 
-.trace-logo{
-
-    font-size:48px;
-
-    margin-bottom:10px;
-}
-
 .trace-header h1{
+
+    font-size:30px;
 
     margin-bottom:5px;
 }
@@ -97,6 +91,13 @@ body{
     opacity:.9;
 }
 
+.trace-icon{
+
+    font-size:50px;
+
+    margin-bottom:10px;
+}
+
 .trace-body{
 
     padding:25px;
@@ -104,7 +105,7 @@ body{
 
 .form-group{
 
-    margin-bottom:20px;
+    margin-bottom:18px;
 }
 
 .form-group label{
@@ -114,6 +115,8 @@ body{
     margin-bottom:8px;
 
     font-weight:600;
+
+    color:#444;
 }
 
 .form-group input{
@@ -122,34 +125,123 @@ body{
 
     padding:14px;
 
-    border:1px solid #dcdcdc;
+    border:
+    1px solid #dcdcdc;
 
     border-radius:10px;
+
+    font-size:15px;
 }
 
 .trace-footer{
 
-    border-top:
-    1px solid #f0f0f0;
-
     padding:20px;
+
+    border-top:
+    1px solid #eeeeee;
 
     text-align:right;
 }
 
 .btn{
 
-    background:#e05606;
-
-    border:none;
+    background:#E05606;
 
     color:white;
 
-    padding:12px 24px;
+    border:none;
 
     border-radius:10px;
 
+    padding:12px 24px;
+
     cursor:pointer;
+
+    transition:.3s;
+}
+
+.btn:hover{
+
+    background:#C84D05;
+}
+
+#loading{
+
+    text-align:center;
+
+    padding:40px;
+}
+
+.spinner{
+
+    margin:auto;
+
+    width:45px;
+
+    height:45px;
+
+    border:
+    4px solid #ddd;
+
+    border-top:
+    4px solid #E05606;
+
+    border-radius:50%;
+
+    animation:
+    spin 1s linear infinite;
+}
+
+@keyframes spin{
+
+    0%{
+        transform:rotate(0deg);
+    }
+
+    100%{
+        transform:rotate(360deg);
+    }
+}
+
+#warning{
+
+    display:none;
+
+    background:#fdecea;
+
+    color:#c62828;
+
+    padding:20px;
+
+    border-radius:12px;
+}
+
+#traceForm{
+
+    display:none;
+}
+
+@media(max-width:768px){
+
+    .trace-card{
+
+        max-width:100%;
+    }
+
+    .trace-header{
+
+        padding:20px;
+    }
+
+    .trace-header h1{
+
+        font-size:24px;
+    }
+
+    .trace-icon{
+
+        font-size:40px;
+    }
 }
 
 </style>
@@ -162,35 +254,67 @@ body{
 
     <div class="trace-header">
 
-        <div class="trace-logo">
+        <div class="trace-icon">
 
             📦
 
         </div>
 
         <h1>
+
             TRACE
+
         </h1>
 
         <p>
+
             External Acceptance Portal
+
         </p>
 
     </div>
 
     <div class="trace-body">
 
-        <div class="form-group">
+        <div id="loading">
 
-            <label>
+            <div class="spinner"></div>
 
-                Transaction No
+            <br>
 
-            </label>
+            Checking transaction...
 
-            <input
-                id="trxNo"
-                readonly>
+        </div>
+
+        <div id="warning">
+
+            <h3>
+
+                Transaction Already Submitted
+
+            </h3>
+
+            <br>
+
+            This transaction has already been accepted.
+
+        </div>
+
+        <div id="traceForm">
+
+            <div class="form-group">
+
+                <label>
+
+                    Transaction No
+
+                </label>
+
+                <input
+                    id="trxNo"
+                    readonly>
+
+            </div>
 
         </div>
 
@@ -199,7 +323,8 @@ body{
     <div class="trace-footer">
 
         <button
-            class="btn">
+            class="btn"
+            type="button">
 
             Continue
 
@@ -209,8 +334,6 @@ body{
 
 </div>
 
-
-<!-- TEMPEL PART 3 DI SINI -->
 <script>
 
 const trx =
@@ -235,31 +358,55 @@ async function checkTransaction()
         const submitted =
         await response.json();
 
-        alert(
-            JSON.stringify(submitted)
-        );
-
         const alreadySubmitted =
         submitted.some(
             item =>
-                item.TransactionNo === trx
+                item.TransactionNo
+                .trim()
+                .toUpperCase()
+                ===
+                trx
+                .trim()
+                .toUpperCase()
         );
 
-        alert(
-            "Transaction : " + trx +
-            "\nFound : " + alreadySubmitted
-        );
+        document.getElementById(
+            "loading"
+        ).style.display =
+        "none";
+
+        if(alreadySubmitted)
+        {
+            document.getElementById(
+                "warning"
+            ).style.display =
+            "block";
+        }
+        else
+        {
+            document.getElementById(
+                "traceForm"
+            ).style.display =
+            "block";
+        }
     }
     catch(ex)
     {
-        alert(ex);
+        document.getElementById(
+            "loading"
+        ).style.display =
+        "none";
+
+        document.getElementById(
+            "traceForm"
+        ).style.display =
+        "block";
     }
 }
 
 checkTransaction();
 
 </script>
-
 
 </body>
 
