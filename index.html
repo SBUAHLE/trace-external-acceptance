@@ -1,108 +1,293 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
 
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
 <title>TRACE External Acceptance</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+
+    font-family:
+    'Segoe UI',
+    Arial,
+    sans-serif;
+
+    background:#f4f6f9;
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+}
+
+/* CARD */
+
+.trace-card{
+
+    width:100%;
+
+    max-width:700px;
+
+    background:white;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    box-shadow:
+    0 10px 30px
+    rgba(0,0,0,0.15);
+}
+
+/* HEADER */
+
+.trace-header{
+
+    background:#E05606;
+
+    color:white;
+
+    text-align:center;
+
+    padding:25px;
+}
+
+.trace-header h1{
+
+    font-size:28px;
+
+    margin-bottom:5px;
+}
+
+.trace-header p{
+
+    font-size:14px;
+
+    opacity:0.95;
+}
+
+/* BODY */
+
+.trace-body{
+
+    padding:25px;
+}
+
+/* LOADING */
+
+#loading{
+
+    text-align:center;
+
+    padding:30px;
+
+    font-size:18px;
+}
+
+/* WARNING */
+
+#warning{
+
+    display:none;
+
+    background:#fdecea;
+
+    color:#c62828;
+
+    border-radius:10px;
+
+    padding:20px;
+
+    margin-bottom:20px;
+}
+
+/* FORM */
+
+#traceForm{
+
+    display:none;
+}
+
+.form-group{
+
+    margin-bottom:18px;
+}
+
+.form-group label{
+
+    display:block;
+
+    margin-bottom:6px;
+
+    font-weight:600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select{
+
+    width:100%;
+
+    padding:12px;
+
+    border:1px solid #dcdcdc;
+
+    border-radius:8px;
+
+    font-size:15px;
+}
+
+.form-group textarea{
+
+    min-height:120px;
+
+    resize:vertical;
+}
+
+/* FOOTER */
+
+.trace-footer{
+
+    border-top:
+    1px solid #eeeeee;
+
+    padding:20px;
+
+    text-align:right;
+}
+
+.btn{
+
+    background:#E05606;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    padding:12px 24px;
+
+    cursor:pointer;
+
+    font-size:15px;
+}
+
+.btn:hover{
+
+    background:#c84d05;
+}
+
+</style>
 
 </head>
 
 <body>
 
-<!-- TEMPAT LOADING -->
+<div class="trace-card">
 
-<div id="loading">
-Checking transaction...
+    <!-- HEADER -->
+
+    <div class="trace-header">
+
+        <h1>TRACE</h1>
+
+        <p>
+            External Acceptance Portal
+        </p>
+
+    </div>
+
+    <!-- BODY -->
+
+    <div class="trace-body">
+
+        <div id="loading">
+            Checking transaction...
+        </div>
+
+        <div id="warning">
+            This transaction has already been submitted.
+        </div>
+
+        <form id="traceForm">
+
+            <div class="form-group">
+
+                <label>
+                    Transaction No
+                </label>
+
+                <input
+                    type="text"
+                    id="trxNo"
+                    readonly>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="trace-footer">
+
+        <button
+            class="btn"
+            type="button">
+
+            Continue
+
+        </button>
+
+    </div>
+
 </div>
 
-<!-- WARNING -->
-
-<div id="warning"
-style="display:none;">
-
-This transaction has already been submitted.
-
-</div>
-
-<!-- FORM -->
-
-<div id="traceForm"
-style="display:none;">
-
-<h2>TRACE External Acceptance</h2>
-
-<label>Transaction No</label>
-
-<input
-type="text"
-id="trxNo"
-readonly>
-
-</div>
-
-
-<!-- TEMPEL PART 2 DI BAWAH BARIS INI -->
-
-<script>
+<!-- PART 2 TEMPEL DI SINI -->
+    <script>
 
 const trx =
 new URLSearchParams(
 window.location.search
 ).get("trx");
 
-document.getElementById("trxNo").value =
+document.getElementById(
+"trxNo"
+).value =
 trx || "";
 
-async function loadTransaction()
-{
-    try
-    {
-        const response =
-        await fetch(
-            "./data/submitted-transactions.json"
-        );
+document.getElementById(
+"loading"
+).style.display =
+"none";
 
-        const submitted =
-        await response.json();
-
-        const found =
-        submitted.some(
-            x =>
-            x.TransactionNo === trx
-        );
-
-        document
-        .getElementById("loading")
-        .style.display = "none";
-
-        if(found)
-        {
-            document
-            .getElementById("warning")
-            .style.display = "block";
-        }
-        else
-        {
-            document
-            .getElementById("traceForm")
-            .style.display = "block";
-        }
-    }
-    catch(err)
-    {
-        document
-        .getElementById("loading")
-        .style.display = "none";
-
-        document
-        .getElementById("traceForm")
-        .style.display = "block";
-    }
-}
-
-loadTransaction();
+document.getElementById(
+"traceForm"
+).style.display =
+"block";
 
 </script>
+
 
 </body>
 
