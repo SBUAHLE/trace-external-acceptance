@@ -235,43 +235,24 @@ async function checkTransaction()
         const submitted =
         await response.json();
 
+        alert(
+            JSON.stringify(submitted)
+        );
+
         const alreadySubmitted =
         submitted.some(
             item =>
                 item.TransactionNo === trx
         );
 
-        document.getElementById(
-            "loading"
-        ).style.display =
-        "none";
-
-        if(alreadySubmitted)
-        {
-            document.getElementById(
-                "warning"
-            ).style.display =
-            "block";
-        }
-        else
-        {
-            document.getElementById(
-                "traceForm"
-            ).style.display =
-            "block";
-        }
+        alert(
+            "Transaction : " + trx +
+            "\nFound : " + alreadySubmitted
+        );
     }
     catch(ex)
     {
-        document.getElementById(
-            "loading"
-        ).style.display =
-        "none";
-
-        document.getElementById(
-            "traceForm"
-        ).style.display =
-        "block";
+        alert(ex);
     }
 }
 
