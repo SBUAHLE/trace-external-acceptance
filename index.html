@@ -1214,11 +1214,16 @@ btnConfirmAcceptance.addEventListener(
 
         try {
 
-            // Temporary test payload without photos
-            const testPayload = {
-                ...acceptancePayload,
-                Photos: []
-            };
+// STEP 8.8.3D.7 - COMPLETE ACCEPTANCE PAYLOAD
+
+const finalPayload = {
+    ...acceptancePayload,
+
+    Photos: compressedPhotos.map(photo => ({
+        FileName: photo.FileName,
+        Content: photo.Content
+    }))
+};
 
             const response = await fetch(
                 TRACE_API_URL,
@@ -1229,7 +1234,7 @@ btnConfirmAcceptance.addEventListener(
                         "Content-Type": "application/json"
                     },
 
-                    body: JSON.stringify(testPayload)
+                    body: JSON.stringify(finalPayload)
                 }
             );
 
@@ -1244,7 +1249,7 @@ btnConfirmAcceptance.addEventListener(
 
             }
 
-            if (result.result !== "VALIDATED") {
+            if (result.result !== "EMAIL_ACCEPTED") {
 
                 throw new Error(
                     "Unexpected server response."
@@ -1252,14 +1257,16 @@ btnConfirmAcceptance.addEventListener(
 
             }
 
-            alert(
-                "TRACE Validation Successful!\n\n" +
-                "Transaction: " +
-                result.transactionNo +
-                "\n\n" +
-                "The server received and validated the data." +
-                "\nNo email has been sent yet."
-            );
+alert(
+    "TRACE Submission Received!\n\n" +
+    "Transaction: " +
+    result.transactionNo +
+    "\n" +
+    "Evidence Photos: " +
+    finalPayload.Photos.length +
+    "\n\n" +
+    "Your acceptance has been forwarded for processing."
+);
 
         } catch (error) {
 
