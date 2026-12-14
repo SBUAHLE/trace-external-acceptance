@@ -1179,23 +1179,114 @@
 
       });
 
-      btnConfirmAcceptance.addEventListener("click", function () {
+/* =========================================
+   STEP 8.8.2 - SUBMIT TO CLOUDFLARE
+   ========================================= */
 
-          if (!acceptancePayload) {
-              alert("Acceptance data is not ready.");
-              return;
-          }
+const TRACE_API_URL =
+    "https://trace-external-api.agia-barriyadi.workers.dev/submit";
 
-          alert(
-              "Acceptance JSON is ready.\n" +
-              "Transaction: " +
-              acceptancePayload.TransactionNo +
-              "\nPhotos: " +
-              acceptancePayload.Photos.length +
-              "\n\nEmail submission is not connected yet."
-          );
+let isSubmittingAcceptance = false;
 
-      });
+btnConfirmAcceptance.addEventListener(
+    "click",
+    async function () {
+
+        if (isSubmittingAcceptance) {
+            return;
+        }
+
+        if (!acceptancePayload) {
+
+            alert(
+                "Acceptance data is not ready."
+            );
+
+            return;
+        }
+
+        isSubmittingAcceptance = true;
+
+        btnConfirmAcceptance.disabled = true;
+
+        btnConfirmAcceptance.textContent =
+            "Validating submission...";
+
+        try {
+
+            // Temporary test payload without photos
+            const testPayload = {
+                ...acceptancePayload,
+                Photos: []
+            };
+
+            const response = await fetch(
+                TRACE_API_URL,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify(testPayload)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+
+                throw new Error(
+                    result.message ||
+                    "Submission validation failed."
+                );
+
+            }
+
+            if (result.result !== "VALIDATED") {
+
+                throw new Error(
+                    "Unexpected server response."
+                );
+
+            }
+
+            alert(
+                "TRACE Validation Successful!\n\n" +
+                "Transaction: " +
+                result.transactionNo +
+                "\n\n" +
+                "The server received and validated the data." +
+                "\nNo email has been sent yet."
+            );
+
+        } catch (error) {
+
+            alert(
+                "Submission failed:\n" +
+                error.message
+            );
+
+            console.error(error);
+
+        } finally {
+
+            isSubmittingAcceptance = false;
+
+            btnConfirmAcceptance.disabled = false;
+
+            btnConfirmAcceptance.textContent =
+                "Confirm Acceptance";
+
+        }
+
+    }
+);
+
+/* =========================================
+   END STEP 8.8.2
+   ========================================= */
 
       /* END STEP 7.2 */
 
