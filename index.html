@@ -119,18 +119,43 @@ body{
     color:#444;
 }
 
-.form-group input{
+.form-group input,
+.form-group select,
+.form-group textarea{
 
     width:100%;
 
     padding:14px;
 
-    border:
-    1px solid #dcdcdc;
+    border:1px solid #dcdcdc;
 
     border-radius:10px;
 
     font-size:15px;
+
+    background:#ffffff;
+
+    transition:.3s;
+
+    outline:none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    border-color:#E05606;
+
+    box-shadow:
+    0 0 0 3px
+    rgba(224,86,6,.15);
+}
+
+.form-group textarea{
+
+    min-height:120px;
+
+    resize:vertical;
 }
 
 .trace-footer{
@@ -140,7 +165,11 @@ body{
     border-top:
     1px solid #eeeeee;
 
-    text-align:right;
+    background:#fafafa;
+
+    display:flex;
+
+    justify-content:flex-end;
 }
 
 .btn{
@@ -339,7 +368,19 @@ Recipient Email
 <input
 type="email"
 id="recipientEmail"
-placeholder="Enter your email">
+placeholder="Enter your email"
+required>
+
+<div
+id="emailError"
+style="
+display:none;
+margin-top:-10px;
+margin-bottom:10px;
+color:#d32f2f;
+font-size:13px;">
+
+Please enter a valid email address.
 
 </div>
                 <div class="form-group">
@@ -352,23 +393,17 @@ Goods Condition
 
 <select id="goodsCondition">
 
-<option value="Good">
+    <option value="Good">
+        ✅ Good
+    </option>
 
-Good
+    <option value="Minor Issue">
+        ⚠️ Minor Issue
+    </option>
 
-</option>
-
-<option value="Minor Issue">
-
-Minor Issue
-
-</option>
-
-<option value="Need Attention">
-
-Need Attention
-
-</option>
+    <option value="Need Attention">
+        ❌ Need Attention
+    </option>
 
 </select>
 
@@ -423,13 +458,14 @@ placeholder="Location where item was received">
 
     <div class="trace-footer">
 
-        <button
-            class="btn"
-            type="button">
+<button
+id="btnSubmit"
+class="btn"
+type="button">
 
-            Continue
+Continue to Acceptance
 
-        </button>
+</button>
 
     </div>
 
@@ -504,7 +540,31 @@ async function checkTransaction()
         "block";
     }
 }
+document
+.getElementById("recipientEmail")
+.addEventListener(
+    "input",
+    function()
+    {
+        const email =
+        this.value;
 
+        const valid =
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+        .test(email);
+
+        document
+        .getElementById("emailError")
+        .style.display =
+        email === ""
+        ||
+        valid
+        ?
+        "none"
+        :
+        "block";
+    }
+);
 checkTransaction();
 
 </script>
