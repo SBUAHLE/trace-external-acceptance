@@ -405,6 +405,33 @@
               placeholder="Location where item was received"
             />
           </div>
+          <!-- TRACE GPS INFORMATION -->
+
+<div class="form-group">
+
+    <div style="
+        background:#fff7ed;
+        border:1px solid #fed7aa;
+        border-radius:10px;
+        padding:14px;
+        font-size:13px;
+        line-height:1.6;
+        color:#9a3412;
+    ">
+
+        <strong>Location Verification</strong>
+
+        <p style="margin-top:6px;">
+            Your device location will be requested
+            when you review the acceptance.
+            Please allow location access.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- END TRACE GPS INFORMATION -->
           <!-- STEP 6 - EVIDENCE PHOTO UPLOAD -->
 
           <div class="form-group">
@@ -1146,15 +1173,16 @@
                   block: "start"
               });
 
-          } catch (error) {
+} catch (error) {
 
-              acceptancePayload = null;
+    acceptancePayload = null;
 
-              showFormError(
-                  "Unable to prepare acceptance review. Please try again."
-              );
+    showFormError(
+        error.message ||
+        "Unable to prepare acceptance review."
+    );
 
-              console.error(error);
+    console.error(error);
 
           } finally {
 
@@ -1306,43 +1334,97 @@ alert(
 
       let acceptancePayload = null;
 
-      function getBrowserLocation() {
+/* =========================================
+   TRACE - GPS LOCATION
+   ========================================= */
 
-          return new Promise(resolve => {
+function getBrowserLocation() {
 
-              if (!navigator.geolocation) {
-                  resolve({
-                      latitude: "",
-                      longitude: ""
-                  });
-                  return;
-              }
+    return new Promise((resolve, reject) => {
 
-              navigator.geolocation.getCurrentPosition(
+        if (!window.isSecureContext) {
+            reject(new Error(
+                "GPS requires a secure HTTPS connection."
+            ));
+            return;
+        }
 
-                  position => {
-                      resolve({
-                          latitude: String(position.coords.latitude),
-                          longitude: String(position.coords.longitude)
-                      });
-                  },
+        if (!navigator.geolocation) {
+            reject(new Error(
+                "GPS is not supported by this device."
+            ));
+            return;
+        }
 
-                  () => {
-                      resolve({
-                          latitude: "",
-                          longitude: ""
-                      });
-                  },
+        navigator.geolocation.getCurrentPosition(
 
-                  {
-                      enableHighAccuracy: false,
-                      timeout: 5000,
-                      maximumAge: 60000
-                  }
-              );
+            position => {
 
-          });
-      }
+                const latitude =
+                    position.coords.latitude;
+
+                const longitude =
+                    position.coords.longitude;
+
+                if (
+                    !Number.isFinite(latitude) ||
+                    !Number.isFinite(longitude)
+                ) {
+                    reject(new Error(
+                        "Invalid GPS coordinates."
+                    ));
+                    return;
+                }
+
+                resolve({
+                    latitude: latitude.toFixed(6),
+                    longitude: longitude.toFixed(6)
+                });
+
+            },
+
+            error => {
+
+                let message =
+                    "Unable to retrieve GPS location.";
+
+                switch (error.code) {
+
+                    case 1:
+                        message =
+                            "Location permission denied. " +
+                            "Please allow location access in your browser.";
+                        break;
+
+                    case 2:
+                        message =
+                            "GPS location unavailable. " +
+                            "Please enable device location services.";
+                        break;
+
+                    case 3:
+                        message =
+                            "GPS request timed out. " +
+                            "Please try again.";
+                        break;
+                }
+
+                reject(new Error(message));
+
+            },
+
+            {
+                enableHighAccuracy: true,
+                timeout: 15000,
+                maximumAge: 0
+            }
+
+        );
+
+    });
+}
+
+/* END TRACE GPS LOCATION */
 
       async function buildAcceptancePayload() {
 
