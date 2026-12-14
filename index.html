@@ -1,384 +1,1304 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <title>TRACE External Acceptance</title>
 
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+              * {
+                  box-sizing: border-box;
+                  margin: 0;
+                  padding: 0;
+              }
 
-        body {
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            font-family: 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(135deg, #f5f6fa, #dfe7ef);
-        }
+              body {
+                  min-height: 100vh;
+                  display: flex;
+                  justify-content: center;
+                  align-items: center;
+                  padding: 20px;
+                  font-family: 'Segoe UI', Arial, sans-serif;
+                  background: linear-gradient(135deg, #f5f6fa, #dfe7ef);
+              }
 
-        .trace-card {
-            width: 100%;
-            max-width: 800px;
-            background: white;
-            border-radius: 24px;
-            overflow: hidden;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-        }
+              .trace-card {
+                  width: 100%;
+                  max-width: 800px;
+                  background: white;
+                  border-radius: 24px;
+                  overflow: hidden;
+                  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+              }
 
-        .trace-header {
-            background: linear-gradient(135deg, #E05606, #FF8A38);
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
+              .trace-header {
+                  background: linear-gradient(135deg, #E05606, #FF8A38);
+                  color: white;
+                  text-align: center;
+                  padding: 30px;
+              }
 
-        .trace-header h1 {
-            font-size: 30px;
-            margin-bottom: 5px;
-        }
+              .trace-header h1 {
+                  font-size: 30px;
+                  margin-bottom: 5px;
+              }
 
-        .trace-header p {
-            opacity: 0.9;
-        }
+              .trace-header p {
+                  opacity: 0.9;
+              }
 
-        .trace-icon {
-            font-size: 50px;
-            margin-bottom: 10px;
-        }
+              .trace-icon {
+                  font-size: 50px;
+                  margin-bottom: 10px;
+              }
 
-        .trace-body {
-            padding: 25px;
-        }
+              .trace-body {
+                  padding: 25px;
+              }
 
-        .form-group {
-            margin-bottom: 18px;
-        }
+              .form-group {
+                  margin-bottom: 18px;
+              }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: #444;
-        }
+              .form-group label {
+                  display: block;
+                  margin-bottom: 8px;
+                  font-weight: 600;
+                  color: #444;
+              }
 
-        .form-group input,
-        .form-group select,
-        .form-group textarea {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #dcdcdc;
-            border-radius: 10px;
-            font-size: 15px;
-            background: #ffffff;
-            transition: 0.3s;
-            outline: none;
-        }
+              .form-group input,
+              .form-group select,
+              .form-group textarea {
+                  width: 100%;
+                  padding: 14px;
+                  border: 1px solid #dcdcdc;
+                  border-radius: 10px;
+                  font-size: 15px;
+                  background: #ffffff;
+                  transition: 0.3s;
+                  outline: none;
+              }
 
-        .form-group input:focus,
-        .form-group select:focus,
-        .form-group textarea:focus {
-            border-color: #E05606;
-            box-shadow: 0 0 0 3px rgba(224, 86, 6, 0.15);
-        }
+              .form-group input:focus,
+              .form-group select:focus,
+              .form-group textarea:focus {
+                  border-color: #E05606;
+                  box-shadow: 0 0 0 3px rgba(224, 86, 6, 0.15);
+              }
 
-        .form-group textarea {
-            min-height: 120px;
-            resize: vertical;
-        }
+              .form-group textarea {
+                  min-height: 120px;
+                  resize: vertical;
+              }
 
-        .trace-footer {
-            padding: 20px;
-            border-top: 1px solid #eeeeee;
-            background: #fafafa;
-            display: flex;
-            justify-content: flex-end;
-        }
+              .trace-footer {
+                  padding: 20px;
+                  border-top: 1px solid #eeeeee;
+                  background: #fafafa;
+                  display: flex;
+                  justify-content: flex-end;
+              }
 
-        .btn {
-            background: #E05606;
-            color: white;
-            border: none;
-            border-radius: 10px;
-            padding: 12px 24px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+              .btn {
+                  background: #E05606;
+                  color: white;
+                  border: none;
+                  border-radius: 10px;
+                  padding: 12px 24px;
+                  cursor: pointer;
+                  transition: 0.3s;
+              }
 
-        .btn:hover {
-            background: #C84D05;
-        }
+              .btn:hover {
+                  background: #C84D05;
+              }
 
-        #loading {
-            text-align: center;
-            padding: 40px;
-        }
+              #loading {
+                  text-align: center;
+                  padding: 40px;
+              }
 
-        .spinner {
-            margin: auto;
-            width: 45px;
-            height: 45px;
-            border: 4px solid #ddd;
-            border-top: 4px solid #E05606;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-        }
+              .spinner {
+                  margin: auto;
+                  width: 45px;
+                  height: 45px;
+                  border: 4px solid #ddd;
+                  border-top: 4px solid #E05606;
+                  border-radius: 50%;
+                  animation: spin 1s linear infinite;
+              }
 
-        @keyframes spin {
-            0% {
-                transform: rotate(0deg);
-            }
+              @keyframes spin {
+                  0% {
+                      transform: rotate(0deg);
+                  }
 
-            100% {
-                transform: rotate(360deg);
-            }
-        }
+                  100% {
+                      transform: rotate(360deg);
+                  }
+              }
 
-        #warning {
-            display: none;
-            background: #fdecea;
-            color: #c62828;
-            padding: 20px;
-            border-radius: 12px;
-        }
+              #warning {
+                  display: none;
+                  background: #fdecea;
+                  color: #c62828;
+                  padding: 20px;
+                  border-radius: 12px;
+              }
 
-        #traceForm {
-            display: none;
-        }
+              #traceForm {
+                  display: none;
+              }
 
-        #emailError {
-            display: none;
-            margin-top: 5px;
-            margin-bottom: 10px;
-            color: #d32f2f;
-            font-size: 13px;
-        }
+              #emailError {
+                  display: none;
+                  margin-top: 5px;
+                  margin-bottom: 10px;
+                  color: #d32f2f;
+                  font-size: 13px;
+              }
 
-        @media (max-width: 768px) {
-            .trace-card {
-                max-width: 100%;
-            }
+              @media (max-width: 768px) {
+                  .trace-card {
+                      max-width: 100%;
+                  }
 
-            .trace-header {
-                padding: 20px;
-            }
+                  .trace-header {
+                      padding: 20px;
+                  }
 
-            .trace-header h1 {
-                font-size: 24px;
-            }
+                  .trace-header h1 {
+                      font-size: 24px;
+                  }
 
-            .trace-icon {
-                font-size: 40px;
-            }
-        }
+                  .trace-icon {
+                      font-size: 40px;
+                  }
+              }
+              /* STEP 6 - PHOTO UPLOAD */
+
+      .upload-description {
+          font-size: 13px;
+          color: #64748b;
+          line-height: 1.6;
+          margin-bottom: 12px;
+      }
+
+      .upload-area {
+          border: 2px dashed #e05606;
+          background: #fff7f1;
+          border-radius: 14px;
+          padding: 24px 16px;
+          text-align: center;
+          transition: 0.2s ease;
+      }
+
+      .upload-area:focus-within {
+          border-color: #b94500;
+          box-shadow: 0 0 0 3px rgba(224,86,6,.15);
+      }
+
+      .upload-icon {
+          font-size: 38px;
+          margin-bottom: 10px;
+      }
+
+      .upload-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: #333;
+          margin-bottom: 6px;
+      }
+
+      .upload-hint {
+          font-size: 12px;
+          color: #777;
+          margin-bottom: 15px;
+      }
+
+      #evidencePhotos {
+          width: 100%;
+          max-width: 100%;
+          font-size: 14px;
+      }
+
+      .photo-preview {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+          gap: 12px;
+          margin-top: 15px;
+      }
+
+      .photo-preview img {
+          width: 100%;
+          aspect-ratio: 1;
+          object-fit: cover;
+          border-radius: 10px;
+          border: 1px solid #ddd;
+      }
+
+      #photoStatus {
+          margin-top: 10px;
+          font-size: 13px;
+          color: #555;
+      }
+
+      @media (max-width: 480px) {
+          .upload-area {
+              padding: 18px 12px;
+          }
+
+          .photo-preview {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+      }
+      /* STEP 6.3 - PHOTO PREVIEW CONTROLS */
+
+      .photo-card {
+          position: relative;
+          background: #fff;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          padding: 8px;
+          overflow: hidden;
+      }
+
+      .photo-card img {
+          width: 100%;
+          aspect-ratio: 1;
+          object-fit: cover;
+          border-radius: 8px;
+      }
+
+      .photo-remove {
+          position: absolute;
+          top: 12px;
+          right: 12px;
+          width: 30px;
+          height: 30px;
+          border: none;
+          border-radius: 50%;
+          background: #dc2626;
+          color: white;
+          font-size: 20px;
+          cursor: pointer;
+      }
+
+      .photo-info {
+          font-size: 11px;
+          color: #64748b;
+          margin-top: 8px;
+          text-align: center;
+          overflow-wrap: anywhere;
+      }
+
+      .photo-summary {
+          background: #fff7ed;
+          border: 1px solid #fed7aa;
+          color: #9a3412;
+          border-radius: 10px;
+          padding: 12px;
+          margin-top: 12px;
+          font-size: 13px;
+      }
     </style>
-</head>
+  </head>
 
-<body>
-
+  <body>
     <div class="trace-card">
+      <!-- HEADER -->
+      <div class="trace-header">
+        <div class="trace-icon">📦</div>
 
-        <!-- HEADER -->
-        <div class="trace-header">
-            <div class="trace-icon">
-                📦
-            </div>
+        <h1>TRACE</h1>
 
-            <h1>TRACE</h1>
+        <p>External Acceptance Portal</p>
+      </div>
 
-            <p>External Acceptance Portal</p>
+      <!-- BODY -->
+      <div class="trace-body">
+        <!-- LOADING -->
+        <div id="loading">
+          <div class="spinner"></div>
+          <br />
+          Checking transaction...
         </div>
 
-        <!-- BODY -->
-        <div class="trace-body">
-
-            <!-- LOADING -->
-            <div id="loading">
-                <div class="spinner"></div>
-                <br>
-                Checking transaction...
-            </div>
-
-            <!-- WARNING -->
-            <div id="warning">
-                <h3>Transaction Already Submitted</h3>
-                <br>
-                This transaction has already been accepted.
-            </div>
-
-            <!-- ACCEPTANCE FORM -->
-            <div id="traceForm">
-
-                <div class="form-group">
-                    <label>Transaction No</label>
-
-                    <input
-                        type="text"
-                        id="trxNo"
-                        readonly
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label>Recipient Name</label>
-
-                    <input
-                        type="text"
-                        id="recipientName"
-                        placeholder="Enter your name"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label>Recipient Email</label>
-
-                    <input
-                        type="email"
-                        id="recipientEmail"
-                        placeholder="Enter your email"
-                        required
-                    >
-
-                    <div id="emailError">
-                        Please enter a valid email address.
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label>Goods Condition</label>
-
-                    <select id="goodsCondition">
-                        <option value="Good">
-                            ✅ Good
-                        </option>
-
-                        <option value="Minor Issue">
-                            ⚠️ Minor Issue
-                        </option>
-
-                        <option value="Need Attention">
-                            ❌ Need Attention
-                        </option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Acceptance Notes</label>
-
-                    <textarea
-                        id="acceptanceNotes"
-                        placeholder="Enter notes if any"
-                    ></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>Acceptance Reason</label>
-
-                    <textarea
-                        id="acceptanceReason"
-                        placeholder="Reason if applicable"
-                    ></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label>Receiving Location</label>
-
-                    <input
-                        type="text"
-                        id="receiverLocation"
-                        placeholder="Location where item was received"
-                    >
-                </div>
-
-            </div>
-
+        <!-- WARNING -->
+        <div id="warning">
+          <h3>Transaction Already Submitted</h3>
+          <br />
+          This transaction has already been accepted.
         </div>
 
-        <!-- FOOTER -->
-        <div class="trace-footer">
-            <button
-                id="btnSubmit"
-                class="btn"
-                type="button"
-            >
-                Continue to Acceptance
-            </button>
-        </div>
+        <!-- ACCEPTANCE FORM -->
+        <div id="traceForm">
+          <div class="form-group">
+            <label>Transaction No</label>
 
+            <input type="text" id="trxNo" readonly />
+          </div>
+
+          <div class="form-group">
+            <label>Recipient Name</label>
+
+            <input
+              type="text"
+              id="recipientName"
+              placeholder="Enter your name"
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Recipient Email</label>
+
+            <input
+              type="email"
+              id="recipientEmail"
+              placeholder="Enter your email"
+              required
+            />
+
+            <div id="emailError">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Goods Condition</label>
+
+            <select id="goodsCondition" required>
+              <option value="">Select Goods Condition</option>
+
+              <option value="Good">✅ Good</option>
+
+              <option value="Minor Issue">⚠️ Minor Issue</option>
+
+              <option value="Need Attention">❌ Need Attention</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Acceptance Notes</label>
+
+            <textarea
+              id="acceptanceNotes"
+              placeholder="Enter notes if any"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Acceptance Reason</label>
+
+            <textarea
+              id="acceptanceReason"
+              placeholder="Reason if applicable"
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Receiving Location</label>
+
+            <input
+              type="text"
+              id="receiverLocation"
+              placeholder="Location where item was received"
+            />
+          </div>
+          <!-- STEP 6 - EVIDENCE PHOTO UPLOAD -->
+
+          <div class="form-group">
+            <label for="evidencePhotos">
+              Evidence Photos <span style="color:#E05606">*</span>
+            </label>
+
+            <p class="upload-description">
+              Upload photos as proof of delivery acceptance. You can use your
+              camera or select photos from your gallery.
+            </p>
+
+            <div class="upload-area">
+              <div class="upload-icon">📷</div>
+
+              <p class="upload-title">Add Evidence Photos</p>
+
+              <p class="upload-hint">
+                Maximum 5 photos | 5 MB per original photo
+              </p>
+
+              <input
+                type="file"
+                id="evidencePhotos"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                required
+              />
+            </div>
+
+            <!-- STEP 6.3 - PHOTO STATUS -->
+
+            <div id="photoStatus" aria-live="polite"></div>
+
+            <div
+              id="photoSummary"
+              class="photo-summary"
+              style="display:none;"
+              aria-live="polite"
+            ></div>
+
+            <div id="photoPreview" class="photo-preview"></div>
+
+            <!-- END STEP 6.3 -->
+          </div>
+
+          <!-- END STEP 6 -->
+        </div>
+      </div>
+      <!-- STEP 7 - VALIDATION MESSAGE -->
+
+      <div
+        id="formError"
+        role="alert"
+        style="
+        display:none;
+        margin:15px 25px;
+        padding:14px;
+        border-radius:10px;
+        background:#fee2e2;
+        color:#991b1b;
+        font-size:14px;
+        line-height:1.6;
+    "
+      ></div>
+
+      <!-- END VALIDATION MESSAGE -->
+      <!-- STEP 7.2 - ACCEPTANCE PREVIEW -->
+
+      <div
+        id="acceptancePreview"
+        style="
+        display:none;
+        margin:20px 25px;
+        padding:20px;
+        background:#fff7ed;
+        border:1px solid #fed7aa;
+        border-radius:12px;
+    "
+      >
+        <h3 style="color:#9a3412;margin-bottom:15px;">Acceptance Review</h3>
+
+        <div
+          id="previewContent"
+          style="
+            font-size:14px;
+            line-height:1.8;
+            overflow-wrap:anywhere;
+        "
+        ></div>
+
+        <div
+          style="
+        display:flex;
+        gap:10px;
+        margin-top:20px;
+        flex-wrap:wrap;
+    "
+        >
+          <button
+            type="button"
+            id="btnBackToForm"
+            class="btn"
+            style="background:#64748b;"
+          >
+            Edit Information
+          </button>
+
+          <button type="button" id="btnConfirmAcceptance" class="btn">
+            Confirm Acceptance
+          </button>
+        </div>
+      </div>
+
+      <!-- END STEP 7.2 -->
+      <!-- FOOTER -->
+      <div class="trace-footer">
+        <!-- STEP 7 - VALIDATE ACCEPTANCE -->
+
+        <button id="btnSubmit" class="btn" type="button">
+          Review Acceptance
+        </button>
+
+        <!-- END STEP 7 -->
+      </div>
     </div>
 
     <script>
-        // GET TRANSACTION NUMBER FROM URL
-        const trx = new URLSearchParams(
-            window.location.search
-        ).get("trx");
+              // GET TRANSACTION NUMBER FROM URL
+              const trx = new URLSearchParams(
+                  window.location.search
+              ).get("trx");
 
-        document.getElementById("trxNo").value = trx || "";
-
-
-        // CHECK TRANSACTION STATUS
-        async function checkTransaction() {
-            try {
-                const response = await fetch(
-                    "./data/submitted-transactions.json"
-                );
-
-                if (!response.ok) {
-                    throw new Error("Failed to load transaction data.");
-                }
-
-                const submitted = await response.json();
-
-                const alreadySubmitted = submitted.some(
-                    item =>
-                        item.TransactionNo.trim().toUpperCase() ===
-                        (trx || "").trim().toUpperCase()
-                );
-
-                document.getElementById("loading").style.display = "none";
-
-                if (alreadySubmitted) {
-                    document.getElementById("warning").style.display = "block";
-                } else {
-                    document.getElementById("traceForm").style.display = "block";
-                }
-
-            } catch (ex) {
-                document.getElementById("loading").style.display = "none";
-                document.getElementById("traceForm").style.display = "block";
-
-                console.error("Transaction check error:", ex);
-            }
-        }
+              document.getElementById("trxNo").value = trx || "";
 
 
-        // EMAIL VALIDATION
-        document.getElementById("recipientEmail").addEventListener(
-            "input",
-            function () {
-                const email = this.value;
+              // CHECK TRANSACTION STATUS
+              async function checkTransaction() {
+                  try {
+                      const response = await fetch(
+                          "./data/submitted-transactions.json"
+                      );
 
-                const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+                      if (!response.ok) {
+                          throw new Error("Failed to load transaction data.");
+                      }
 
-                document.getElementById("emailError").style.display =
-                    email === "" || valid ? "none" : "block";
-            }
-        );
+                      const submitted = await response.json();
+
+                      const alreadySubmitted = submitted.some(
+                          item =>
+                              item.TransactionNo.trim().toUpperCase() ===
+                              (trx || "").trim().toUpperCase()
+                      );
+
+                      document.getElementById("loading").style.display = "none";
+
+                      if (alreadySubmitted) {
+                          document.getElementById("warning").style.display = "block";
+                      } else {
+                          document.getElementById("traceForm").style.display = "block";
+                      }
+
+                  } catch (ex) {
+                      document.getElementById("loading").style.display = "none";
+                      document.getElementById("traceForm").style.display = "block";
+
+                      console.error("Transaction check error:", ex);
+                  }
+              }
 
 
-        // INITIALIZE
-        checkTransaction();
+              // EMAIL VALIDATION
+              document.getElementById("recipientEmail").addEventListener(
+                  "input",
+                  function () {
+                      const email = this.value;
 
+                      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+                      document.getElementById("emailError").style.display =
+                          email === "" || valid ? "none" : "block";
+                  }
+              );
+
+      /* =========================================
+         STEP 6.2 - PHOTO VALIDATION & COMPRESSION
+         ========================================= */
+
+      const photoInput = document.getElementById("evidencePhotos");
+      const photoPreview = document.getElementById("photoPreview");
+      const photoStatus = document.getElementById("photoStatus");
+
+      const MAX_PHOTOS = 5;
+      const MAX_FILE_SIZE = 5 * 1024 * 1024;
+      const MAX_DIMENSION = 1280;
+      const JPEG_QUALITY = 0.7;
+
+      // Menyimpan hasil foto yang sudah dikompresi
+      let compressedPhotos = [];
+
+      function formatFileSize(bytes) {
+          return (bytes / 1024).toFixed(1) + " KB";
+      }
+
+      function compressPhoto(file) {
+          return new Promise((resolve, reject) => {
+
+              const reader = new FileReader();
+
+              reader.onerror = () => {
+                  reject(new Error("Failed to read photo."));
+              };
+
+              reader.onload = () => {
+
+                  const img = new Image();
+
+                  img.onerror = () => {
+                      reject(new Error("Invalid image file."));
+                  };
+
+                  img.onload = () => {
+
+                      let width = img.naturalWidth;
+                      let height = img.naturalHeight;
+
+                      const scale = Math.min(
+                          1,
+                          MAX_DIMENSION / Math.max(width, height)
+                      );
+
+                      width = Math.max(1, Math.round(width * scale));
+                      height = Math.max(1, Math.round(height * scale));
+
+                      const canvas = document.createElement("canvas");
+
+                      canvas.width = width;
+                      canvas.height = height;
+
+                      const ctx = canvas.getContext("2d");
+
+                      if (!ctx) {
+                          reject(new Error("Image compression unavailable."));
+                          return;
+                      }
+
+                      ctx.fillStyle = "#ffffff";
+                      ctx.fillRect(0, 0, width, height);
+
+                      ctx.drawImage(img, 0, 0, width, height);
+
+                      canvas.toBlob(
+                          blob => {
+
+                              if (!blob) {
+                                  reject(new Error("Compression failed."));
+                                  return;
+                              }
+
+                              const outputReader = new FileReader();
+
+                              outputReader.onerror = () => {
+                                  reject(new Error("Failed to encode photo."));
+                              };
+
+                              outputReader.onload = () => {
+
+                                  resolve({
+                                      FileName:
+                                          "TRACE_" +
+                                          crypto.randomUUID() +
+                                          ".jpg",
+
+                                      Content: outputReader.result,
+
+                                      OriginalSize: file.size,
+
+                                      CompressedSize: blob.size
+                                  });
+
+                              };
+
+                              outputReader.readAsDataURL(blob);
+
+                          },
+                          "image/jpeg",
+                          JPEG_QUALITY
+                      );
+
+                  };
+
+                  img.src = reader.result;
+              };
+
+              reader.readAsDataURL(file);
+
+          });
+      }
+
+      photoInput.addEventListener("change", async function () {
+
+          const files = Array.from(this.files);
+
+          // Reset foto sebelumnya
+          compressedPhotos = [];
+
+          // Kosongkan preview
+          photoPreview.innerHTML = "";
+
+          // Sembunyikan counter lama
+          photoSummary.style.display = "none";
+
+          // Reset pesan
+          photoStatus.textContent = "";
+
+          if (files.length === 0) {
+              photoStatus.textContent = "";
+              return;
+          }
+
+          if (files.length > MAX_PHOTOS) {
+
+              photoStatus.textContent =
+                  "Maximum 5 photos allowed.";
+
+              this.value = "";
+              return;
+          }
+
+          for (const file of files) {
+
+              if (
+                  !["image/jpeg", "image/png", "image/webp"]
+                      .includes(file.type)
+              ) {
+
+                  photoStatus.textContent =
+                      "Only JPG, PNG and WebP photos are allowed.";
+
+                  compressedPhotos = [];
+                  photoPreview.innerHTML = "";
+                  this.value = "";
+                  return;
+              }
+
+              if (file.size > MAX_FILE_SIZE) {
+
+                  photoStatus.textContent =
+                      "Photo exceeds the 5 MB limit: " + file.name;
+
+                  compressedPhotos = [];
+                  photoPreview.innerHTML = "";
+                  this.value = "";
+                  return;
+              }
+
+          }
+
+          photoInput.disabled = true;
+          photoStatus.textContent = "Compressing photos...";
+
+          try {
+
+              const results = [];
+
+              for (const file of files) {
+                  results.push(await compressPhoto(file));
+              }
+
+              compressedPhotos = results;
+
+      renderPhotoPreview();
+
+          } catch (error) {
+
+              compressedPhotos = [];
+              photoPreview.innerHTML = "";
+              photoInput.value = "";
+
+              photoStatus.textContent =
+                  "Photo processing failed. Please select photos again.";
+
+              console.error(error);
+
+          } finally {
+
+              photoInput.disabled = false;
+
+          }
+
+      });
+
+      /* =========================================
+         END STEP 6.2
+         ========================================= */
+              /* =========================================
+         STEP 6.3 - PHOTO PREVIEW MANAGEMENT
+         ========================================= */
+
+      const photoSummary =
+          document.getElementById("photoSummary");
+
+      function renderPhotoPreview() {
+
+          photoPreview.innerHTML = "";
+
+          const totalSize = compressedPhotos.reduce(
+              (total, photo) => total + photo.CompressedSize,
+              0
+          );
+
+          compressedPhotos.forEach((photo, index) => {
+
+              const card = document.createElement("div");
+              card.className = "photo-card";
+
+              const image = document.createElement("img");
+              image.src = photo.Content;
+              image.alt = "Evidence photo " + (index + 1);
+
+              const removeButton = document.createElement("button");
+
+              removeButton.type = "button";
+              removeButton.className = "photo-remove";
+              removeButton.textContent = "×";
+
+              removeButton.setAttribute(
+                  "aria-label",
+                  "Remove photo " + (index + 1)
+              );
+
+              removeButton.addEventListener("click", () => {
+                  removePhoto(index);
+              });
+
+              const info = document.createElement("div");
+              info.className = "photo-info";
+
+              info.textContent =
+                  formatFileSize(photo.OriginalSize) +
+                  " → " +
+                  formatFileSize(photo.CompressedSize);
+
+              card.appendChild(image);
+              card.appendChild(removeButton);
+              card.appendChild(info);
+
+              photoPreview.appendChild(card);
+          });
+
+          if (compressedPhotos.length > 0) {
+
+              photoSummary.style.display = "block";
+
+              photoSummary.textContent =
+                  compressedPhotos.length +
+                  " / " +
+                  MAX_PHOTOS +
+                  " photos | Total: " +
+                  formatFileSize(totalSize);
+
+              photoStatus.textContent =
+                  "Photos ready for submission.";
+
+          } else {
+
+              photoSummary.style.display = "none";
+
+              photoStatus.textContent =
+                  "No photos selected.";
+
+          }
+      }
+
+      function removePhoto(index) {
+
+          compressedPhotos.splice(index, 1);
+
+          renderPhotoPreview();
+      }
+
+      /* =========================================
+         END STEP 6.3
+         ========================================= */
+              /* =========================================
+         STEP 7 - FORM VALIDATION
+         ========================================= */
+
+      const btnSubmit =
+          document.getElementById("btnSubmit");
+
+      const formError =
+          document.getElementById("formError");
+
+      function getFieldValue(id) {
+
+          return document
+              .getElementById(id)
+              .value
+              .trim();
+      }
+
+      function showFormError(message) {
+
+          formError.textContent = message;
+
+          formError.style.display = "block";
+
+          formError.scrollIntoView({
+              behavior: "smooth",
+              block: "center"
+          });
+      }
+
+      function clearFormError() {
+
+          formError.textContent = "";
+
+          formError.style.display = "none";
+      }
+
+      function validateAcceptanceForm() {
+
+          clearFormError();
+
+          const transactionNo =
+              getFieldValue("trxNo");
+
+          const recipientName =
+              getFieldValue("recipientName");
+
+          const recipientEmail =
+              getFieldValue("recipientEmail");
+
+          const goodsCondition =
+              getFieldValue("goodsCondition");
+
+          const acceptanceNotes =
+              getFieldValue("acceptanceNotes");
+
+          const receiverLocation =
+              getFieldValue("receiverLocation");
+
+          const emailPattern =
+              /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          if (!transactionNo) {
+
+              showFormError(
+                  "Transaction No is required."
+              );
+
+              return false;
+          }
+
+          if (!recipientName) {
+
+              showFormError(
+                  "Please enter your name."
+              );
+
+              return false;
+          }
+
+          if (!emailPattern.test(recipientEmail)) {
+
+              showFormError(
+                  "Please enter a valid email address."
+              );
+
+              return false;
+          }
+
+          if (!goodsCondition) {
+
+              showFormError(
+                  "Please select Goods Condition."
+              );
+
+              return false;
+          }
+
+          if (
+              goodsCondition !== "Good" &&
+              !acceptanceNotes
+          ) {
+
+              showFormError(
+                  "Acceptance Notes are required when goods have an issue."
+              );
+
+              return false;
+          }
+
+          if (!receiverLocation) {
+
+              showFormError(
+                  "Please enter the receiving location."
+              );
+
+              return false;
+          }
+
+          if (
+              compressedPhotos.length < 1 ||
+              compressedPhotos.length > 5
+          ) {
+
+              showFormError(
+                  "Please upload between 1 and 5 evidence photos."
+              );
+
+              return false;
+          }
+
+          return true;
+      }
+
+      /* STEP 7.2 - REVIEW ACCEPTANCE */
+
+      const acceptancePreview =
+          document.getElementById("acceptancePreview");
+
+      const previewContent =
+          document.getElementById("previewContent");
+
+      const btnBackToForm =
+          document.getElementById("btnBackToForm");
+
+      const btnConfirmAcceptance =
+          document.getElementById("btnConfirmAcceptance");
+
+      let isReviewing = false;
+
+      function addPreviewRow(label, value) {
+
+          const row = document.createElement("div");
+          row.style.marginBottom = "8px";
+
+          const strong = document.createElement("strong");
+          strong.textContent = label + ": ";
+
+          const span = document.createElement("span");
+          span.textContent = value || "-";
+
+          row.appendChild(strong);
+          row.appendChild(span);
+
+          previewContent.appendChild(row);
+      }
+
+      btnSubmit.addEventListener("click", async function () {
+
+          if (isReviewing || !validateAcceptanceForm()) {
+              return;
+          }
+
+          isReviewing = true;
+          btnSubmit.disabled = true;
+          btnSubmit.textContent = "Preparing review...";
+
+          try {
+
+              acceptancePayload =
+                  await buildAcceptancePayload();
+
+              previewContent.replaceChildren();
+
+              addPreviewRow(
+                  "Transaction No",
+                  acceptancePayload.TransactionNo
+              );
+
+              addPreviewRow(
+                  "Recipient Name",
+                  acceptancePayload.AcceptedByName
+              );
+
+              addPreviewRow(
+                  "Recipient Email",
+                  acceptancePayload.AcceptedByEmail
+              );
+
+              addPreviewRow(
+                  "Department",
+                  acceptancePayload.AcceptedDepartment
+              );
+
+              addPreviewRow(
+                  "Acceptance Method",
+                  acceptancePayload.AcceptanceMethod
+              );
+
+              addPreviewRow(
+                  "Goods Condition",
+                  acceptancePayload.GoodsCondition
+              );
+
+              addPreviewRow(
+                  "Acceptance Notes",
+                  acceptancePayload.AcceptanceNotes
+              );
+
+              addPreviewRow(
+                  "Acceptance Reason",
+                  acceptancePayload.AcceptanceReason
+              );
+
+              addPreviewRow(
+                  "Receiving Location",
+                  acceptancePayload.ReceiverLocation
+              );
+
+              addPreviewRow(
+                  "GPS",
+                  acceptancePayload.ReceiverLatitude &&
+                  acceptancePayload.ReceiverLongitude
+                      ? acceptancePayload.ReceiverLatitude +
+                        ", " +
+                        acceptancePayload.ReceiverLongitude
+                      : "Not available"
+              );
+
+              addPreviewRow(
+                  "Evidence Photos",
+                  String(acceptancePayload.Photos.length)
+              );
+
+              document.getElementById("traceForm")
+                  .style.display = "none";
+
+              acceptancePreview.style.display = "block";
+
+              btnSubmit.style.display = "none";
+
+              acceptancePreview.scrollIntoView({
+                  behavior: "smooth",
+                  block: "start"
+              });
+
+          } catch (error) {
+
+              acceptancePayload = null;
+
+              showFormError(
+                  "Unable to prepare acceptance review. Please try again."
+              );
+
+              console.error(error);
+
+          } finally {
+
+              isReviewing = false;
+              btnSubmit.disabled = false;
+              btnSubmit.textContent = "Review Acceptance";
+
+          }
+
+      });
+
+      btnBackToForm.addEventListener("click", function () {
+
+          acceptancePayload = null;
+
+          acceptancePreview.style.display = "none";
+
+          document.getElementById("traceForm")
+              .style.display = "block";
+
+          btnSubmit.style.display = "";
+
+      });
+
+      btnConfirmAcceptance.addEventListener("click", function () {
+
+          if (!acceptancePayload) {
+              alert("Acceptance data is not ready.");
+              return;
+          }
+
+          alert(
+              "Acceptance JSON is ready.\n" +
+              "Transaction: " +
+              acceptancePayload.TransactionNo +
+              "\nPhotos: " +
+              acceptancePayload.Photos.length +
+              "\n\nEmail submission is not connected yet."
+          );
+
+      });
+
+      /* END STEP 7.2 */
+
+      /* =========================================
+         END STEP 7
+         ========================================= */
+              /* =========================================
+         STEP 7.2 - BUILD ACCEPTANCE JSON
+         ========================================= */
+
+      let acceptancePayload = null;
+
+      function getBrowserLocation() {
+
+          return new Promise(resolve => {
+
+              if (!navigator.geolocation) {
+                  resolve({
+                      latitude: "",
+                      longitude: ""
+                  });
+                  return;
+              }
+
+              navigator.geolocation.getCurrentPosition(
+
+                  position => {
+                      resolve({
+                          latitude: String(position.coords.latitude),
+                          longitude: String(position.coords.longitude)
+                      });
+                  },
+
+                  () => {
+                      resolve({
+                          latitude: "",
+                          longitude: ""
+                      });
+                  },
+
+                  {
+                      enableHighAccuracy: false,
+                      timeout: 5000,
+                      maximumAge: 60000
+                  }
+              );
+
+          });
+      }
+
+      async function buildAcceptancePayload() {
+
+          const location = await getBrowserLocation();
+
+          return {
+
+              TransactionNo:
+                  getFieldValue("trxNo"),
+
+              AcceptedByEmail:
+                  getFieldValue("recipientEmail").toLowerCase(),
+
+              AcceptedByName:
+                  getFieldValue("recipientName"),
+
+              AcceptedDepartment:
+                  "EXTERNAL",
+
+              AcceptanceMethod:
+                  "External Recipient",
+
+              AcceptanceReason:
+                  getFieldValue("acceptanceReason"),
+
+              AcceptanceNotes:
+                  getFieldValue("acceptanceNotes"),
+
+              ReceiverLocation:
+                  getFieldValue("receiverLocation"),
+
+              ReceiverLatitude:
+                  location.latitude,
+
+              ReceiverLongitude:
+                  location.longitude,
+
+              GoodsCondition:
+                  getFieldValue("goodsCondition"),
+
+              Photos:
+                  compressedPhotos.map(photo => ({
+                      FileName: photo.FileName,
+                      Content: photo.Content
+                  }))
+
+          };
+      }
+
+      /* =========================================
+         END STEP 7.2
+         ========================================= */
+              // INITIALIZE
+              checkTransaction();
     </script>
-
-</body>
-
+  </body>
 </html>
