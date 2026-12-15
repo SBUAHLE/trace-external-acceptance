@@ -548,7 +548,7 @@
 
       <!-- END STEP 7.2 -->
       <!-- FOOTER -->
-      <div class="trace-footer">
+      <div class="trace-footer" id="traceFooter">
         <!-- STEP 7 - VALIDATE ACCEPTANCE -->
 
         <button id="btnSubmit" class="btn" type="button">
@@ -1167,6 +1167,8 @@
               acceptancePreview.style.display = "block";
 
               btnSubmit.style.display = "none";
+              document.getElementById("traceFooter")
+    .style.display = "none";
 
               acceptancePreview.scrollIntoView({
                   behavior: "smooth",
@@ -1285,16 +1287,70 @@ const finalPayload = {
 
             }
 
+/* STEP - SUCCESS AND RETURN TO INITIAL SCREEN */
+
 alert(
-    "TRACE Submission Received!\n\n" +
+    "TRACE Acceptance Submitted Successfully!\n\n" +
     "Transaction: " +
     result.transactionNo +
-    "\n" +
-    "Evidence Photos: " +
-    finalPayload.Photos.length +
     "\n\n" +
-    "Your acceptance has been forwarded for processing."
+    "Your acceptance has been forwarded for processing." +
+    "\n\n" +
+    "Click OK to continue."
 );
+
+// Kembali ke tampilan awal
+acceptancePreview.style.display = "none";
+
+// Sembunyikan form
+document.getElementById("traceForm")
+    .style.display = "none";
+
+// Sembunyikan tombol Review
+btnSubmit.style.display = "none";
+
+// Sembunyikan loading
+document.getElementById("loading")
+    .style.display = "none";
+
+// Tampilkan warning sudah submit
+const warning =
+    document.getElementById("warning");
+
+warning.style.display = "block";
+
+// Perbarui pesan
+warning.querySelector("h3").textContent =
+    "Transaction Already Submitted";
+
+warning.querySelector("h3").nextSibling;
+
+warning.replaceChildren();
+
+const title = document.createElement("h3");
+title.textContent = "Transaction Already Submitted";
+
+const message = document.createElement("p");
+message.style.marginTop = "10px";
+message.textContent =
+    "Transaction " +
+    result.transactionNo +
+    " has already been submitted for acceptance processing.";
+
+warning.appendChild(title);
+warning.appendChild(message);
+
+// Reset data sementara
+acceptancePayload = null;
+compressedPhotos = [];
+
+// Kembali ke bagian atas halaman
+window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+
+/* END SUCCESS */
 
         } catch (error) {
 
